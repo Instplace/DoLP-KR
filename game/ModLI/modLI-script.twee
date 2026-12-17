@@ -45,6 +45,7 @@ Heavy work only runs when a slot is missing, mismatched, or carries vestige fiel
         function isHealthy(slot, name) {
             if (!slot || slot.nam !== name) return false;
             if (!slot.virginity || slot.virginity.vaginal === undefined) return false;
+            if (slot.skincolour === "white" || slot.skincolour === "black") return false;
             if (name === "Poppy" && (
                 typeof slot.patience !== "number" || Number.isNaN(slot.patience) ||
                 !slot.timer || typeof slot.timer !== "object" || Array.isArray(slot.timer) ||
@@ -98,7 +99,7 @@ Heavy work only runs when a slot is missing, mismatched, or carries vestige fiel
                 trust: 0, purity: 0, corruption: 0,
                 virginity: { vaginal: true, penile: true, anal: true, oral: true, handholding: true },
                 timer: {}, maxOrgasms: 1, orgasm: 0, promiscuity: 0,
-                skincolour: "white", haircolour: "brown", eyecolour: "blue",
+                haircolour: "brown", eyecolour: "blue",
                 breastsize: 3, penissize: 0,
                 pregnancy: { type: "none", timer: 0 }
             };
@@ -133,6 +134,8 @@ Heavy work only runs when a slot is missing, mismatched, or carries vestige fiel
                     if (slot.virginity[vk[j]] === undefined) slot.virginity[vk[j]] = true;
                 }
             }
+            if (slot.skincolour === "white") slot.skincolour = 0;
+            else if (slot.skincolour === "black") slot.skincolour = 70;
             if (!slot.timer || typeof slot.timer !== "object" || Array.isArray(slot.timer)) slot.timer = {};
             if (name === "Poppy") {
                 if (slot.timer.lastInteraction == null || slot.timer.lastInteraction === "") slot.timer.lastInteraction = Time.date.timeStamp;

@@ -82,7 +82,7 @@
 		<<fallenTransform>>
 	<</if>>
 	<<if $gloryHoleEvent.virginity.includes("pckiss")>>
-		<<takeKissVirginity>>
+		<<takeKissVirginity $NPCList[0]>>
 	<</if>>
 	<<if $gloryHoleEvent.virginity.includes("npc")>>
 		<<takeNPCVirginity 0 $gloryHoleEvent.target>>
@@ -255,7 +255,7 @@
 		<<else>>
 			<<ind>><<link [["자지로 봉사한다 (" + getTimeString(_service.penis.time) + ")"|$passage]]>>
 			<<gloryHoleServiceEffects "penis" "normal">><<set $gloryHoleEvent.prom to 5>><</link>><<gpenileskill>><<gtiredness>><<garousal>>
-			<<if $gloryHoleEvent.target isnot "penile">><<penilevirginitywarning>><</if>>
+			<<if ["anal", "vaginal"].includes($gloryHoleEvent.target)>><<penilevirginitywarning>><</if>>
 			<br>
 		<</if>>
 	<</if>>
@@ -339,6 +339,8 @@
 :: Brothel Basement Sex Finish
 <<set $outside to 0>><<effects>>
 <<set $punishmentposition to 0>>
+<<if !$gloryholeRounds>><<set $gloryholeRounds to 1>>
+<<else>><<set $gloryholeRounds ++>><</if>>
 <<if $enemyarousal gte $enemyarousalmax>>
 	<<ejaculation>><<set $gloryholestat += 1>><<set $prostitutionstat += 1>>
 	<<tearful>> 당신은 <<he>>【이가】 구멍으로 밀어 넣은 돈을 센다. <<printmoney $brothel_basement_price>>【을를】 얻었다.
@@ -398,7 +400,7 @@
 		<<takeVirginity $NPCList[0].fullDescription $gloryHoleEvent.tool>>
 	<</if>>
 	<<if $gloryHoleEvent.virginity.includes("pckiss")>>
-		<<takeKissVirginity>>
+		<<takeKissVirginity $NPCList[0]>>
 	<</if>>
 	<<if $gloryHoleEvent.virginity.includes("npc")>>
 		<<takeNPCVirginity 0 $gloryHoleEvent.target>>
@@ -584,7 +586,7 @@
 			<<else>>
 				<<ind>><<link [["자지로 봉사한다 (" + getTimeString(_service.penis.time) + ")"|$passage]]>>
 				<<gloryHoleServiceEffects "penis" "exclusive">><<set $gloryHoleEvent.prom to 5>><</link>><<gpenileskill>><<gtiredness>><<garousal>>
-				<<if $gloryHoleEvent.target isnot "penile">><<penilevirginitywarning>><</if>>
+				<<if ["anal", "vaginal"].includes($gloryHoleEvent.target)>><<penilevirginitywarning>><</if>>
 				<br>
 			<</if>>
 		<</if>>

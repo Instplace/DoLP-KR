@@ -817,12 +817,14 @@
 		은반지를 발견했다.
 		<<set $antiquemoney += 20>><<museumAntiqueStatus "antiquesilverring" "found">>
 		<<set $lakeRuin.goldChastityAttempts += 1>>
+		<<set _silverRing to true>>
 	<</addinlineevent>>
 	<<addinlineevent "gold necklace" `_boxEventWeights.goldNecklace * _boxEventMulti`>>
 		<<wearProp "antique gold necklace">>
 		<span class="gold">금 목걸이</span>를 발견했다.
 		<<set $antiquemoney += 250>><<museumAntiqueStatus "antiquegoldnecklace" "found">>
 		<<set $lakeRuin.goldChastityAttempts += 1>>
+		<<set _goldnecklace to true>>
 	<</addinlineevent>>
 	<<addinlineevent "gold chastity belt" _boxEventWeights.goldChastity>>
 		<<wearProp "antique chastity">>
@@ -840,6 +842,16 @@
 		<br><br>
 	<</if>>
 
+	<<if _goldnecklace and !$worn.neck.cursed>>
+		<<set _goldnecklace to false>>
+		<<antiqueicon "gold_necklace">><<link [[착용한다|Lake Gold Necklace]]>><<wateraction>><</link>><<loxygen>>
+		<br>
+	<</if>>
+	<<if _silverRing and !$worn.rings.cursed>>
+		<<set _silverRing to false>>
+		<<antiqueicon "silver_ring">><<link [[착용한다|Lake Silver Ring]]>><<wateraction>><</link>><<loxygen>>
+		<br>
+	<</if>>
 	<<if $worn.genitals.name is "naked" and _goldchastity and playerBellySize() lte 7>>
 		<<antiqueicon "chastity">><<link [[착용한다|Lake Gold Chastity Belt]]>><<wateraction>><</link>><<loxygen>>
 		<br>
@@ -850,20 +862,8 @@
 		<<set $gold_chastity_count ??= 0>>
 		<<set $gold_chastity_count += 1>>
 	<</if>>
-	<<if _goldnecklace>>
-		<<set _goldnecklace to false>>
-		<<antiqueicon "gold_necklace">><<link [[착용한다|Lake Gold Necklace]]>><<wateraction>><</link>><<loxygen>>
-	<</if>>
-	<<if _silverRing>>
-		<<set _silverRing to false>>
-		<<antiqueicon "silver_ring">><<link [[착용한다|Lake Silver Ring]]>><<wateraction>><</link>><<loxygen>>
-	<</if>>
 	<<wateraction>><</link>><<loxygen>>
 	<br>
-	<<if $worn.genitals.name is "naked" and _goldchastity and playerBellySize() lte 7>>
-		<<antiqueicon "chastity">><<link [[착용한다|Lake Gold Chastity Belt]]>><<wateraction>><</link>><<loxygen>>
-		<br>
-	<</if>>
 	<<swimicon "back">><<link [[출구 쪽으로 헤엄친다|Lake Ruin]]>>
 	<<if _goldchastity>>
 		<<set $gold_chastity_held to true>>
@@ -1311,7 +1311,7 @@
 당신은 금목걸이를 집어 조심스럽게 목에 건다.
 <<if $worn.neck.name isnot "naked">><br>처음엔 알아채지 못했지만, 당신은 <span class="red">$worn.neck.name</span>【을를】 떨어뜨렸고, 그것은 심연 속으로 사라졌다.<</if>>
 <br><br>
-<<neckwear setup.clothes.neck.length-1>>
+<<neckwear "antique gold necklace">>
 
 <<lakeicon "pots">><<link [[항아리를 뒤진다|Lake Pots]]>><<wateraction>><<clotheson>><</link>><<loxygen>>
 <br>
@@ -1325,7 +1325,7 @@
 당신은 은반지를 집어 조심스럽게 손가락에 낀다.
 <<if $worn.rings.name isnot "naked">><br>처음엔 알아채지 못했지만, 당신의 <span class="red">$worn.rings.name</span>【이가】 손가락에서 빠진 모양이다.<</if>>
 <br><br>
-<<ringswear 11>>
+<<ringswear "antique silver band">>
 
 <<lakeicon "pots">><<link [[항아리를 뒤진다|Lake Pots]]>><<wateraction>><<clotheson>><</link>><<loxygen>>
 <br>

@@ -3108,6 +3108,8 @@ function passRentTick() {
 		if (V.rentTime <= 0 && V.rentTime % 7 === 0) {
 			V.rentTime = 7;
 			V.baileyDeposit -= V.rentMoney + (V.babyRent || 0);
+			V.rentMoney = [10000, 30000, 50000, 70000, 100000, 150000, 200000][Math.clamp(V.rentStage, 1, 6)];
+			wikifier("rentmod");
 			V.rentStage += 1;
 		}
 	} else {

@@ -1075,33 +1075,39 @@
 
 <<widget "depositBaileyExitConfirm">>
 	<<if _args[0] is 0>>
-		<<set _rentstage to $rentStage - 1>><<set _rentMoneyNow to $rentMoney>>
+		<<set _rentstage to $rentStage - 1>>
 		<<set _baileyDepositMax to 0>>
+		<<set _currentRentMoney to $rentMoney>>
 		<<for _i to 1; _i <= $depositMax; _i++>>
 			<<set $rentMoney to [10000,30000,50000,70000,100000,150000,200000][Math.clamp(_rentstage,0,6)]>>
 			<<rentmod>>
 			<<set _rentstage += 1>>
 			<<set _baileyDepositMax += $rentMoney + ($babyRent or 0)>>
-		<</for>><<set $rentMoney to _rentMoneyNow>>
+		<</for>>
+		<<set $rentMoney to _currentRentMoney>>
 		<<if $baileyDeposit + _depositAmount gte _baileyDepositMax and $depositMax gt 0>>
 			보증금은 <span class="gold">$depositMax</span>주 치까지만 낼 수 있으며, 이는 <<printmoney _baileyDepositMax>>에 해당한다.
 			<br>
+			<<set _depositAmount to _baileyDepositMax - $baileyDeposit>>
 			<<if $baileyDeposit gt 0>>
-				<<set _depositAmount to _baileyDepositMax - $baileyDeposit>>
 				이미 맡겨 둔 보증금이 <<printmoney $baileyDeposit>> 있었다.
 			<</if>>
-			보증금이 다음 금액으로 조정되었습니다: <<printmoney _depositAmount>>. 계속하시겠습니까?
-			<br>
+			<<if _depositAmount gt 0>>
+				보증금이 다음 금액으로 조정되었습니다: <<printmoney _depositAmount>>. 계속하시겠습니까?
+				<br>
+			<</if>>
 		<<else>>
 			보증금으로 맡길 금액: <<printmoney _depositAmount>>. 계속하시겠습니까?
 		<br>
 		<</if>>
-		<<link [[확인|Orphanage]]>>
-			<<endevent>><<clotheson>>
-			<<set $baileyDeposit += _depositAmount>>
-			<<money `-_depositAmount` "baileyRent">>
-			<<set $daily.baileyVisit-->>
-		<</link>>
+		<<if _depositAmount gt 0>>
+			<<link [[확인|Orphanage]]>>
+				<<endevent>><<clotheson>>
+				<<set $baileyDeposit += _depositAmount>>
+				<<money `-_depositAmount` "baileyRent">>
+				<<set $daily.baileyVisit-->>
+			<</link>>
+		<</if>>
 	<<else>>
 		<<if $baileyDeposit gte _depositAmount + ((_depositAmount / 100) * $depositWithdrawalFee)>>
 			인출할 금액: <<printmoney _depositAmount>>. <<if $depositWithdrawalFee gt 0>>인출 수수료로 <<printmoney `(_depositAmount / 100) * $depositWithdrawalFee`>> 추가 부과되어, 총 <<printmoney `_depositAmount + ((_depositAmount / 100) * $depositWithdrawalFee)`>> 차감됩니다.<</if>> 계속하시겠습니까?
