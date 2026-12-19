@@ -2340,7 +2340,7 @@ function initNeck() {
 			gender: "n",
 			warmth: 0,
 			cost: 15000,
-			description: "Eye-catching.",
+			description: "눈길을 끕니다.",
 			shop: ["jewellery"],
 			collared: 0,
 			accessory: 0,

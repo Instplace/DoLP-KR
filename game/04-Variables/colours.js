@@ -1518,7 +1518,7 @@ setup.colours.clothes = [
 	},
 	{
 		variable: "dusty orange",
-		name: "dusty orange",
+		name: "더스티 오렌지",
 		name_cap: "더스티 오렌지",
 		csstext: "tangerine",
 		canvasfilter: { blend: "#a04500" },
@@ -1532,8 +1532,8 @@ setup.colours.clothes = [
 	},
 	{
 		variable: "cyan",
-		name: "cyan",
-		name_cap: "Cyan",
+		name: "시안색",
+		name_cap: "시안색",
 		csstext: "cyan",
 		canvasfilter: { blend: "#00FFFF" },
 	},

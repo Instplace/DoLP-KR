@@ -11,6 +11,25 @@
 
 window.KR = window.KR || {};
 window.KR.dict = {
+  /* 원문에서 name과 name_cap의 철자가 다른 옷 (name_cap 쪽 표기) */
+  "big faux jewel strand": "비브 모조 보석 스트랜드",
+  "big diamond strand": "비브 다이아몬드 스트랜드",
+  "big ruby strand": "비브 루비 스트랜드",
+  "big emerald strand": "비브 에메랄드 스트랜드",
+  "big sapphire strand": "비브 사파이어 스트랜드",
+  "big aquamarine strand": "비브 아쿠아마린 스트랜드",
+  "big tanzanite strand": "비브 탄자나이트 스트랜드",
+  "big topaz strand": "비브 토파즈 스트랜드",
+  "big amethyst strand": "비브 자수정 스트랜드",
+  "big spinel strand": "비브 스피넬 스트랜드",
+  "0.2ct emerald r ing": "0.2캐럿 에메랄드 반지",
+  "0. 2ct sapphire ring": "0.2캐럿 사파이어 반지",
+  "1.5ct spinel ring": "1.5캐럿 스피넬 반지",
+  "7ct tanzanite ring": "7캐럿 탄자나이트 반지",
+  "30ct tanz anite ring": "30캐럿 탄자나이트 반지",
+  "amethyst ring": "4캐럿 자수정 반지",
+  "a20ct methyst ring": "20캐럿 자수정 반지",
+  "big faux jewel ring": "큰 모조 보석 반지",
 
   /* 의상 */
   "alice band": "머리띠",
@@ -528,6 +547,7 @@ window.KR.dict = {
   "leather crop top": "가죽 크롭탑",
   "leather dress": "가죽 드레스",
   "leather harness": "가죽 하네스",
+  "harness": "하네스",
   "leather jacket": "가죽 재킷",
   "leather leggings": "가죽 레깅스",
   "leather miniskirt": "가죽 미니스커트",
@@ -1710,6 +1730,7 @@ window.KR.getNpcRoleKr = function(role) {
         guard: "경비원", captain: "대장", creature: "생물", abomination: "흉물",
         dancer: "댄서", cameraman: "촬영기사", camerawoman: "촬영기사", thug: "불량배",
         fanboy: "광팬", fangirl: "광팬",
+        receptionist: "접수원",
         nurse: "간호사", pirate: "해적", inmate: "수감자", janitor: "청소부"
     };
     return map[role] || role;
@@ -2088,6 +2109,8 @@ window.KR.getDescriptionKr = function(text) {
         "starstruck": "황홀해하는", "thug": "깡패", "veteran": "베테랑",
         "waiter": "웨이터", "waitress": "웨이트리스",
         "stern-looking": "인상이 험악한",
+        /* 역할 묘사어 (generateRole) */
+        "bored": "지루해하는", "brisk": "활기찬", "heavy": "육중한", "office": "사무실", "receptionist": "접수원",
         "man": "남자", "woman": "여자", "boy": "소년", "girl": "소녀", "plant": "식물",
     };
     if (dict[text]) return dict[text];
