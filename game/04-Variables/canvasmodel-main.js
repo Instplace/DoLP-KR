@@ -2459,13 +2459,17 @@ Renderer.CanvasModels.main = {
 
 				// Skin:  humans follow their actual skin colour (the per-NPC Pale/Dark setting), so the sprite can't be pinned to a stale saved display choice.
 				// The saved choice still decides beast art (human vs monster form) and is the fallback when the actual colour can't be resolved.
+				// Since 0.5.13.8 the skin colour is a number, 0 (lightest) to 100 (darkest); older saves had "white" / "black".
 				const skincolour =
-					V.NPCList?.[0]?.skincolour ||
+					V.NPCList?.[0]?.skincolour ??
 					npcRecord?.skincolour;
 
 				let skinChoice;
 				if (isBeast) {
 					skinChoice = cfg.skin || "monster";
+				} else if (typeof skincolour === "number") {
+					// Dark from 70 up: the value an old "black" became, and where the game's own text starts calling the skin dark.
+					skinChoice = skincolour >= 70 ? "dark" : "pale";
 				} else if (skincolour) {
 					skinChoice = skincolour === "white" ? "pale" : "dark";
 				} else {
