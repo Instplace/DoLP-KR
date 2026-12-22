@@ -1,3 +1,4 @@
+
 :: Widgets Ejaculation [widget]
 <<widget "ejaculation">>
 	<<set $ejaculating to 1>>
@@ -110,10 +111,10 @@
 				<<ejaculation-plant _args[0]>>
 			<<elseif $NPCList[_nn].fullDescription is "Ivory Wraith">>
 				<<ejaculation-wraith _args[0]>>
-			<<elseif modLISelected("Poppy") and namedNpcInSlot(_nn) is "Poppy">>
+			<<elseif modLISelected("Poppy") and $npc[$npcrow.indexOf(_nn)] is "Poppy">>
 				<<ejaculation-poppy _args[0]>>
 			<!-- New Named NPCs or PC unique positions should be added above, otherwise below captures reaction -->
-			<<elseif namedNpcInSlot(_nn)>>
+			<<elseif ($npcrow.includes(_nn))>>
 
 				<<if ($NPCList[_nn].vagina isnot "none" and $NPCList[_nn].penis is "none") or $NPCList[_nn].penis is "footjob">>
 					<<He>>【이가】 절정의 희열 속에서 경련한다.
@@ -313,7 +314,7 @@
 
 				<!-- Finishing moves for Alex, Avery and Whitney; should be moved to their respective ejaculation files if/when they get them -->
 				<<if $speechDisable isnot 1 and (($combatExtended.reverseRape is 1 and $combatExtended.reverseRapeEnd is 1) or $combatExtended.reverseRape isnot 1)>>
-					<<switch namedNpcInSlot(_nn)>>
+					<<switch $npc[$npcrow.indexOf(_nn)]>>
 						<<case "Alex">>
 							<<if $consensual is 1 and $enemyanger lte 0>>
 								<<switch random(1, 3)>>
@@ -3670,8 +3671,8 @@
 						<<else>>
 							<<selectNpcWithPartInPosition "vagina" "facesit">>
 						<</if>>
-						<<if namedNpcInSlot(_j)>>
-							<<print namedNpcInSlot(_j)>>
+						<<if $npcrow.includes(_j)>>
+							<<print $npc[$npcrow.indexOf(_j)]>>
 						<<elseif !$speechDisable>>
 							그 <<person>>【이가】
 						<</if>>
@@ -4528,7 +4529,7 @@
 <<widget "genericCondomEjaculation">>
 	<<He>>【은는】 콘돔 안에 사정한다.
 	<<rng>>
-	<<if $rng gte 96 and namedNpcInSlot(_nn) isnot "Robin" and !$npcSub and !$gloryhole and $position isnot "wall">>
+	<<if $rng gte 96 and $npc[$npcrow.indexOf(_nn)] isnot "Robin" and !$npcSub and !$gloryhole and $position isnot "wall">>
 		<<if $consensual is 1>>
 			<<if $player.virginity.kiss is true or random(0,100) gte 60>>
 				<<He>>【은는】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_nn].penisdesc)>>에서 콘돔을 빼내고, 음탕한 미소를 지으며 입구를 벌려 <<his>> 손 전체에 정액을 흘려보낸다. 잠시 후, <<he>>【은는】 정액으로 미끈거리는 손가락을 당신의 입속으로 밀어 넣는다. 당신이 <<if $ejactrait is 1>>게걸스럽게<<else>>조심스럽게<</if>> 핥아 깨끗하게 만들고 나서야 <<he>>【은는】 마침내 손을 거둔다.

@@ -1,3 +1,4 @@
+
 :: Widgets Combat Man-Combat [widget]
 
 <!-- GENERAL USE WIDGETS -->
@@ -1891,7 +1892,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 	<<if $askedtochoke is 1 and $consensual is 1 and $settings.asphyxiaLevel gte 1 and ($neckuse isnot "hand" or ($otherNPChand is "throat" and $rng lte 30))>>
 		<<set $neckuse to "hand">>
 		<<set $askedtochoke to 0>>
-		/<<combat-set-hand-target _args[0] "throat">>
+		<<combat-set-hand-target _args[0] "throat">>
 		<<neutral 1 _n>>
 		<<namedNpcReaction 0 "choke">>
 	<<elseif $combatExtended.standingFightStart is 0 and $combatExtended.standingFightsType is "normal" and $combatExtended.stabilityLost is 0 and Math.random() * 100 lte 33 and ($enemyanger + $rng lt 160)>>
@@ -1923,7 +1924,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<<else>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신을 바닥으로 넘어뜨리려 한다.</span>
-			<<set $speechgrapple to 1>><<combatExtendedStability -10>>
+			<<set $speechGrapple to 1>><<combatExtendedStability -10>>
 		<</if>>
 	<<elseif $combatgoal is "strip" and ($consensual is 1 or $combatExtended.stabilityLost is 1 or $combatExtended.standingFightsType is "normal")>>
 		<<if $worn.over_upper.name isnot "naked" and $noupper isnot 1 and !$worn.over_upper.cursed>>
@@ -2244,23 +2245,24 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				추위 속에서 당신의 유두가 꼿꼿이 서며 무방비하게 노출된다.
 			<</if>>
 			<<neutral 2 "breasts" _n>><<playWithBreasts>>
-			<<namedNpcReaction _n "fondle" "breasts">>
 			<<bodypart_admire_chance breasts>>
+			<<namedNpcReaction _n "fondle" "breasts">>
 		<<elseif !$worn.under_upper.type.includes("naked") and $worn.under_upper.state isnot "chest" and $worn.under_upper.state_top is "chest">>
 			<<He>>【이가】 당신의 $worn.under_upper.name 너머로 <<breasts>>【을를】 더듬는다.
 			<<if Weather.BodyTemperature.state is "chilly" or Weather.BodyTemperature.state is "cold">>
 				추위 속에서 당신의 유두가 꼿꼿이 서며 무방비하게 노출된다.
 			<</if>>
-			<<namedNpcReaction _n "fondle" "breasts">>
+			<<neutral 2 "breasts" _n>><<playWithBreasts>>
 			<<bodypart_admire_chance breasts>>
+			<<namedNpcReaction _n "fondle" "breasts">>
 		<<else>>
 			<<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 드러난 <<breasts>>【을를】 더듬는다.
 			<<if Weather.BodyTemperature.state is "chilly" or Weather.BodyTemperature.state is "cold">>
 				추위 속에서 당신의 유두가 꼿꼿이 서며 무방비하게 노출된다.
 			<</if>>
 			<<neutral 4 "breasts" _n>><<playWithBreasts>>
-			<<namedNpcReaction _n "fondle" "breasts">>
 			<<bodypart_admire_chance breasts>>
+			<<namedNpcReaction _n "fondle" "breasts">>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 70 and $pronoun is "f" and $position isnot "wall" and not $gloryhole and $head is 0 and ($mouthuse is 0 or $mouthuse is "breasts") and ($NPCList[_n].chest is 0 or $NPCList[_n].chest is "clothed") and $NPCList[_n].location.genitals isnot "head" and $NPCList[_n].location.head isnot "genitals" and $NPCList[_n].stance isnot "topface" and ($consensual is 1 or $combatExtended.stabilityLost is 1 or $combatExtended.standingFightsType is "normal")>>
 		<<if $NPCList[_n].chest is "clothed">>
@@ -3111,7 +3113,9 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<set $NPCList[_n].vagina to 0>>
 					<</if>>
 				<</if>>
-				<<namedNpcReaction _n "expose">>
+				<<if $NPCList[_n].fullDescription is "Sydney">>
+					<<sydneyExpose>>
+				<</if>>
 			<</if>>
 			<<if $NPCList[_n].penis is "strap-on">>
 				<<He>>【은는】 <span class="blue"><<his>> $NPCList[_n].strapon.description【을를】 <<his>> 엉덩이에 채운다.</span>
@@ -3122,7 +3126,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<set $speechThigh to 1>>
 				<<if $player.vaginaExist>>
 					<<if $rng gte 101>>
-						<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
+						<<if $NPCList[_n].condom and $NPCList[_n].condom.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 							<<if $NPCList[_n].chastity.penis.includes("chastity")>>
 								<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 								<<set $NPCList[_n].condom.willUse to false>>
@@ -4920,7 +4924,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<rng>>
 			<<if $NPCList[_n].vagina is "otherfrot">>
 				<<if $rng gte 101>>
-					<<if $NPCList[_n].condom?.willUse is true and !$player.condom and $parasite.penis.name is undefined>>
+					<<if $NPCList[_n].condom and $NPCList[_n].condom.willUse is true and !$player.condom and $parasite.penis.name is undefined>>
 						<<if playerChastity("penis")>>
 							<<He>>【은는】 당신의 자지에 콘돔을 씌우려 하지만, $worn.genitals.name 때문에 제대로 씌우지 못한다. <span class="red"><<He>>【은는】 곧 포기한다.</span>
 							<<set $NPCList[_n].condom.willUse to false>>
@@ -5018,7 +5022,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<span class="lblue"><<He>>【은는】 당신의 <<penis>>에서 엉덩이를 뗀다.</span>
 					<<set $NPCList[_n].vagina to 0>><<set $penisuse to 0>><<set $penisstate to 0>>
 				<<elseif $rng gte 1>>
-					<<if $NPCList[_n].condom?.willUse is true and !$player.condom and $parasite.penis.name is undefined and
+					<<if $NPCList[_n].condom and $NPCList[_n].condom.willUse is true and !$player.condom and $parasite.penis.name is undefined and
 					$worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1>>
 						<<if playerChastity("penis")>>
 							<<He>>【은는】 당신의 자지에 콘돔을 씌우려 하지만, $worn.genitals.name 때문에 제대로 씌우지 못한다. <span class="red"><<He>>【은는】 곧 포기한다.</span>
@@ -5760,8 +5764,11 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<if $NPCList[_n].type is "plant" and $mouthactiondefault isnot "kissback">>
 							<span class="pink"><<his>> 혀에서 달콤한 넥타르가 떨어져 당신의 입 안을 채운다.</span>
 							<<nectarfed 20>>
-						<<else>>
-						<<namedNpcReaction _n "kissDeep">>
+						<<elseif $NPCList[_n].fullDescription is "Gwylan">>
+							<<gwylanKiss 1>>
+						<<if _pcKissVirginityTaken>>
+							<br><br>
+						<</if>>
 						<</if>>
 					<</if>>
 				<<else>>
@@ -5797,8 +5804,11 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<if $NPCList[_n].type is "plant" and $mouthactiondefault isnot "kissback">>
 							<span class="pink">달콤한 넥타르가 당신의 입 안을 채운다.</span>
 							<<nectarfed 20>>
-						<<else>>
-						<<namedNpcReaction _n "kissDeep">>
+						<<elseif $NPCList[_n].fullDescription is "Gwylan">>
+							<<gwylanKiss 1>>
+						<<if _pcKissVirginityTaken>>
+							<br><br>
+						<</if>>
 						<</if>>
 					<<else>>
 						<<if $enemyanger lte 20>>
@@ -5827,8 +5837,11 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<if $NPCList[_n].type is "plant" and !$player.virginity.kiss>>
 							<span class="pink"><<his>> 혀에서 달콤한 넥타르가 떨어져 당신의 입 안을 채운다.</span>
 							<<nectarfed 50>>
-						<<else>>
-						<<namedNpcReaction _n "kissDeep">>
+						<<elseif $NPCList[_n].fullDescription is "Gwylan">>
+							<<gwylanKiss>>
+						<<if _pcKissVirginityTaken>>
+							<br><br>
+						<</if>>
 						<</if>>
 						<<if $player.virginity.kiss is true>>
 							<<set $speechKissVirgin to 1>>
@@ -5935,8 +5948,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<</if>>
 			<</if>>
 			<<rng>>
-			<<unset _npc_speech>>
-			<<namedNpcComments _n>>
+			<<namedNpcComments $NPCList[_n].fullDescription>>
 			<<if ($NPCList[_n].mouth is 0 or $NPCList[_n].mouth is "speech_only" or ($NPCList[_n].type is "plant" and $speechKissVirgin is 1)) and $speechDisable isnot 1 and _noNameComment>>
 				<<if $combatExtended.reverseRapeStart is 1>>
 					<<basespeech>>

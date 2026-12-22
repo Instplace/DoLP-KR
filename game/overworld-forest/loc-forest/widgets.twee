@@ -1,3 +1,4 @@
+
 :: Widgets Forest [widget]
 <<widget "forestmove">>
 	<<if $possessed>>
@@ -1286,24 +1287,24 @@
 		검은 늑대가 당신에게 걸어오더니 <<bhis>> <<if C.npc["Black Wolf"].gender is "m">>발기한 <<= window.KR.getPenisDescKr($NPCList[0].penisdesc)>>【이가】<<else>>젖은 보지가<</if>> 당신의 몇 인치 앞까지 다가오도록 <<if $monster is 1>>무릎을 꿇는다<<else>>몸을 돌린다<</if>>. <<bHe>>【은는】 기다린다. 다른 <<wolf_cave_plural>>【이가】 지켜보고 있다. <<if $monster is 1>>"받아들여라, 그리고 <<ppackbrother>>【이가】 돼라.<<print ((playerHeatMinArousal() and (V.player.vaginaExist or playerCanCarryAnally()) and V.NPCList[0].penis !== "none") ? ' 너는 준비됐다.' : '')>><<print ((playerRutMinArousal() and $NPCList[0].vagina isnot "none") ? " 너는 준비됐다." : '')>>"<</if>>
 		<br><br>
 
-	    <<link [[손으로 쥔다|Wolf Cave Accept]]>><<set $sexstart to 1>><</link>><<deviant1>>
-	    <br>
-	    <<if hasSexStat("deviancy", 4)>>
-	        <<link [[입에 담는다|Wolf Cave Accept]]>><<set $phase to 1>><<set $sexstart to 1>><</link>><<deviant4>>
-	        <br>
-        <</if>>
-	    <<if (($wolfgirl gte 6 and $transformationParts.traits.activeTF is "disabled") or $transformationParts.traits.activeTF is "wolf") and hasSexStat("deviancy", 5)>>
-	        <<if playerAwareTheyAreInHeat() and $NPCList[0].penis isnot "none" and (($player.vaginaExist and !playerChastity("vagina")) or (canBeMPregnant() and !playerChastity("anus")))>>
-		        <<link [[엉덩이를 내민다|Wolf Cave Accept]]>><<set $phase to 2>><<set $sexstart to 1>><</link>><<deviant5>><<wolfgirl>><<heat>>
-		        <br>
-	        <</if>>
-	        <<if playerRutMinArousal() and $NPCList[0].vagina isnot "none" and !playerChastity("penis")>>
-		        <<link [[장난스럽게 깨문다|Wolf Cave Accept]]>><<set $phase to 3>><<set $sexstart to 1>><</link>><<deviant5>><<wolfgirl>><<rut>>
-		        <br>
-	        <</if>>
-        <</if>>
-	    <<link [[거부한다|Wolf Cave Refuse]]>><</link>>
-	    <br>
+		<<link [[손으로 쥔다|Wolf Cave Accept]]>><<set $sexstart to 1>><</link>><<deviant1>>
+		<br>
+		<<if hasSexStat("deviancy", 4)>>
+			<<link [[입에 담는다|Wolf Cave Accept]]>><<set $phase to 1>><<set $sexstart to 1>><</link>><<deviant4>>
+			<br>
+		<</if>>
+		<<if (($wolfgirl gte 6 and $transformationParts.traits.activeTF is "disabled") or $transformationParts.traits.activeTF is "wolf") and hasSexStat("deviancy", 5)>>
+			<<if playerAwareTheyAreInHeat() and $NPCList[0].penis isnot "none" and (($player.vaginaExist and !playerChastity("vagina")) or (playerCanCarryAnally() and !playerChastity("anus")))>>
+				<<link [[엉덩이를 내민다|Wolf Cave Accept]]>><<set $phase to 2>><<set $sexstart to 1>><</link>><<deviant5>><<wolfgirl>><<heat>>
+				<br>
+			<</if>>
+			<<if playerRutMinArousal() and $NPCList[0].vagina isnot "none" and !playerChastity("penis")>>
+				<<link [[장난스럽게 깨문다|Wolf Cave Accept]]>><<set $phase to 3>><<set $sexstart to 1>><</link>><<deviant5>><<wolfgirl>><<rut>>
+				<br>
+			<</if>>
+		<</if>>
+		<<link [[거부한다|Wolf Cave Refuse]]>><</link>>
+		<br>
 	<<else>>
 		<<if $rng gte 81>>
 			무리의 대부분이 사냥을 위해 떠나고, 단 두 마리만이 남아 당신을 지킨다. 지금이 도망칠 기회일지도 모른다.
@@ -1456,29 +1457,38 @@
 		<</if>>
 
 		<<if _forest_shrooms is 1>>
-			<<if $scienceshroomheart lt 5>>
-				<<foodstufficon "mushroom">><<link [[과학 과제용으로 가져간다 (0:02)|Forest Science Shroom]]>><<pass 2>><<set $phase to 0>><</link>>
-				<br>
+			<<if !pcAreArmsBound("both")>>
+				<<if $scienceshroomheart lt 5>>
+					<<foodstufficon "mushroom">><<link [[과학 과제용으로 가져간다 (0:02)|Forest Science Shroom]]>><<pass 2>><<set $phase to 0>><</link>>
+					<br>
+				<</if>>
+				<<foodstufficon "mushroom">><<link [[팔 수 있는 표본을 찾는다 (0:20)|Forest Mushrooms Pick]]>><<pass 20>><</link>><<tendingdifficulty 1 300>>
+			<<else>>
+				<span class="red">두 팔이 모두 묶여 있어</span>, 버섯을 채집할 수 없다.
 			<</if>>
-			<<foodstufficon "mushroom">><<link [[팔 수 있는 표본을 찾는다 (0:20)|Forest Mushrooms Pick]]>><<pass 20>><</link>><<tendingdifficulty 1 300>>
 			<br>
 			<<foodstufficon "mushroom">><<link [[하나 먹는다 (0:01)|Forest Mushrooms]]>><<stress 3>><<pass 1>><<tiredness -6>><</link>><<gstress>><<ltiredness>>
 		<<else>>
-			<<if $scienceshroomwolf lt 5>>
-				<<foodstufficon "wolfshroom">><<link [[과학 과제용으로 가져간다 (0:02)|Forest Science Shroom]]>><<pass 2>><<set $phase to 1>><</link>>
-				<br>
-			<</if>>
-			<<if currentSkillValue('tending') lt 300 and $gwylan?.request.special is "tutorial" and $gwylanTutorialShrooms lt 3>>
-				<<foodstufficon "wolfshroom">><<link [[그윌란을 위해 딴다 (0:20)|Forest Mushrooms Gwylan Pick]]>><<pass 20>><</link>>
-				<br>
-			<</if>>
-			<<if currentSkillValue('tending') gte 300>>
-				<<foodstufficon "wolfshroom">><<link [[팔 수 있는 표본을 찾는다 (0:20)|Forest Mushrooms2 Pick]]>><<pass 20>><</link>><<tendingdifficulty 300 600>>
-				<br>
+			<<if !pcAreArmsBound("both")>>
+				<<if $scienceshroomwolf lt 5>>
+					<<foodstufficon "wolfshroom">><<link [[과학 과제용으로 가져간다 (0:02)|Forest Science Shroom]]>><<pass 2>><<set $phase to 1>><</link>>
+					<br>
+				<</if>>
+				<<if currentSkillValue('tending') lt 300 and $gwylan?.request.special is "tutorial" and $gwylanTutorialShrooms lt 3>>
+					<<foodstufficon "wolfshroom">><<link [[그윌란을 위해 딴다 (0:20)|Forest Mushrooms Gwylan Pick]]>><<pass 20>><</link>>
+					<br>
+				<</if>>
+				<<if currentSkillValue('tending') gte 300>>
+					<<foodstufficon "wolfshroom">><<link [[팔 수 있는 표본을 찾는다 (0:20)|Forest Mushrooms2 Pick]]>><<pass 20>><</link>><<tendingdifficulty 300 600>>
+					<br>
+				<<else>>
+					<span class="blue">팔 수 있는 버섯을 따려면 관리 기술이 더 높아야 합니다.</span>
+					<br>
+				<</if>>
 			<<else>>
-				<span class="blue">팔 수 있는 버섯을 따려면 관리 기술이 더 높아야 합니다.</span>
-				<br>
+				<span class="red">두 팔이 모두 묶여 있어</span>, 버섯을 채집할 수 없다.
 			<</if>>
+			<br>
 			<<foodstufficon "wolfshroom">><<link [[하나 먹는다 (0:01)|Forest Mushrooms2]]>><<pass 1>><<drunk 60>><<arousal 3000>><<trauma -3>><<transform wolf 3>><</link>><<garousal>><<ltrauma>>
 			<br>
 		<</if>>
@@ -1486,6 +1496,7 @@
 		<<getouticon>><<link [[가만히 놔두는 편이 낫겠다|Forest]]>><<set $eventskip to 1>><</link>>
 		<br>
 	<<else>>
+		<!-- TODO: check for arms bound on other harvests -->
 		공터에 도착했다. 부드러운 산들바람이 얼굴을 스치고, 작고 부드러운 풀들이 발밑에서 밟힌다.
 		<<if $forest lte 20>>
 			<span class="pulse-glow pulse-fiery-red">하얀 반점이 박힌 선홍색 갓의 버섯들이 오래된 자작나무 둘레에 느슨한 고리를 이루며 돋아 있다. 동화 속에서 튀어나온 것처럼 거의 현실 같지 않다.</span>

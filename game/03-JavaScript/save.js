@@ -603,6 +603,141 @@ function applyGeneralSettings(general) {
 	applyOptions(general.options);
 	applyShopDefaults(general.shopDefaults);
 	applyWardrobeDefaults(general.wardrobeDefaults);
+	applyDoLPSettings(general);
+}
+
+function applyDoLPSettings(general) {
+	V.bannerstyle = general.bannerstyle ?? V.bannerstyle;
+	V.enemystatstyle = general.enemystatstyle ?? V.enemystatstyle;
+	V.dpctext = general.dpctext ?? V.dpctext;
+	V.realisticTransparency = general.realisticTransparency ?? V.realisticTransparency;
+	V.wardrobeMult = general.wardrobeMult ?? V.wardrobeMult;
+	V.bicycle = general.bicycle ?? V.bicycle;
+	V.combatTimePass = general.combatTimePass ?? V.combatTimePass;
+	V.depositMax = general.depositMax ?? V.depositMax;
+	V.depositWithdrawalFee = general.depositWithdrawalFee ?? V.depositWithdrawalFee;
+	V.parasiteCapMult = general.parasiteCapMult ?? V.parasiteCapMult;
+	V.tirednessMaxScalingToggle = general.tirednessMaxScalingToggle ?? V.tirednessMaxScalingToggle;
+	V.stressMaxScalingToggle = general.stressMaxScalingToggle ?? V.stressMaxScalingToggle;
+	V.athleticsFitnessToggle = general.athleticsFitnessToggle ?? V.athleticsFitnessToggle;
+	V.mathsTraitBuffs = general.mathsTraitBuffs ?? V.mathsTraitBuffs;
+	V.historyTraitBuffs = general.historyTraitBuffs ?? V.historyTraitBuffs;
+	V.DoLPTFBuffs = general.DoLPTFBuffs ?? V.DoLPTFBuffs;
+	V.DoLPTFTempTolerance = general.DoLPTFTempTolerance ?? V.DoLPTFTempTolerance;
+	V.substanceRebalance = general.substanceRebalance ?? V.substanceRebalance;
+	V.dancingRebalance = general.dancingRebalance ?? V.dancingRebalance;
+	V.produce_yield_factor = general.produce_yield_factor ?? V.produce_yield_factor;
+	V.easyHousekeeping = general.easyHousekeeping ?? V.easyHousekeeping;
+	V.statGainMult = general.statGainMult ?? V.statGainMult;
+	V.stressBeauty = general.stressBeauty ?? V.stressBeauty;
+	V.beautyMult = general.beautyMult ?? V.beautyMult;
+	V.multiOrgasmToggle = general.multiOrgasmToggle ?? V.multiOrgasmToggle;
+	V.NNPCMultiOrgasmToggle = general.NNPCMultiOrgasmToggle ?? V.NNPCMultiOrgasmToggle;
+	V.multiOrgasmLustScaling = general.multiOrgasmLustScaling ?? V.multiOrgasmLustScaling;
+	V.nnpcHealthMult = general.nnpcHealthMult ?? V.nnpcHealthMult;
+	V.nnpcArousalMult = general.nnpcArousalMult ?? V.nnpcArousalMult;
+	V.npcHealthMult = general.npcHealthMult ?? V.npcHealthMult;
+	V.npcArousalMult = general.npcArousalMult ?? V.npcArousalMult;
+	V.npcStealMoneyToggle = general.npcStealMoneyToggle ?? V.npcStealMoneyToggle;
+	V.npcStealMoneyRandomToggle = general.npcStealMoneyRandomToggle ?? V.npcStealMoneyRandomToggle;
+	V.npcStealMoneyPercentage = general.npcStealMoneyPercentage ?? V.npcStealMoneyPercentage;
+	V.npcDescGenType = general.npcDescGenType ?? V.npcDescGenType;
+	V.npcDescDemonDisable = general.npcDescDemonDisable ?? V.npcDescDemonDisable;
+	V.npcBreastGenType = general.npcBreastGenType ?? V.npcBreastGenType;
+	V.npcPenisGenType = general.npcPenisGenType ?? V.npcPenisGenType;
+	V.beastMultiOrgasmToggle = general.beastMultiOrgasmToggle ?? V.beastMultiOrgasmToggle;
+	V.beastGroupFight = general.beastGroupFight ?? V.beastGroupFight;
+	V.beastHealthMult = general.beastHealthMult ?? V.beastHealthMult;
+	V.beastArousalMult = general.beastArousalMult ?? V.beastArousalMult;
+	V.tentacleHealthMult = general.tentacleHealthMult ?? V.tentacleHealthMult;
+	V.struggleHealthMult = general.struggleHealthMult ?? V.struggleHealthMult;
+
+	applyCombatExtendedSettings(general.combatExtended);
+	applyAMCTraitSettings(general.AMCTraits);
+}
+
+function applyCombatExtendedSettings(combatExtended) {
+	V.combatExtended.standingFights = combatExtended.standingFights ?? V.combatExtended.standingFights;
+	V.combatExtended.standingFightsType = combatExtended.standingFightsType ?? V.combatExtended.standingFightsType;
+	V.combatExtended.reverseRape = combatExtended.reverseRape ?? V.combatExtended.reverseRape;
+	V.combatExtended.passiveDodging = combatExtended.passiveDodging ?? V.combatExtended.passiveDodging;
+	V.combatExtended.activeDodging = combatExtended.activeDodging ?? V.combatExtended.activeDodging;
+	V.combatExtended.uncappedDodgeChance = combatExtended.uncappedDodgeChance ?? V.combatExtended.uncappedDodgeChance;
+	V.combatExtended.dodgeChanceCap = combatExtended.dodgeChanceCap ?? V.combatExtended.uncappedDodgeChance;
+	V.combatExtended.blocking = combatExtended.blocking ?? V.combatExtended.blocking;
+	V.combatExtended.countering = combatExtended.countering ?? V.combatExtended.countering;
+	V.combatExtended.feinting = combatExtended.feinting ?? V.combatExtended.feinting;
+	V.combatExtended.hookpunching = combatExtended.hookpunching ?? V.combatExtended.hookpunching;
+	V.combatExtended.brawlingToggle = combatExtended.brawlingToggle ?? V.combatExtended.brawlingToggle;
+	V.combatExtended.footworkToggle = combatExtended.footworkToggle ?? V.combatExtended.footworkToggle;
+	V.combatExtended.strikingToggle = combatExtended.strikingToggle ?? V.combatExtended.strikingToggle;
+	V.combatExtended.kickingToggle = combatExtended.kickingToggle ?? V.combatExtended.kickingToggle;
+	V.combatExtended.enemyPassiveDodging = combatExtended.enemyPassiveDodging ?? V.enemyPassiveDodging;
+	V.combatExtended.enemyActiveDodging = combatExtended.enemyActiveDodging ?? V.combatExtended.enemyActiveDodging;
+	V.combatExtended.enemyBlocking = combatExtended.enemyBlocking ?? V.combatExtended.enemyBlocking;
+	V.combatExtended.enemyCountering = combatExtended.enemyCountering ?? V.combatExtended.enemyCountering;
+	V.combatExtended.enemyFeinting = combatExtended.enemyFeinting ?? V.combatExtended.enemyFeinting;
+	V.combatExtended.enemyBaseDodgeChance = combatExtended.enemyBaseDodgeChance ?? V.combatExtended.enemyBaseDodgeChance;
+	V.combatExtended.enemyBaseDodgeChanceMult = combatExtended.enemyBaseDodgeChanceMult ?? V.combatExtended.enemyBaseDodgeChanceMult;
+	V.combatExtended.enemyMartialArts = combatExtended.enemyMartialArts ?? V.combatExtended.enemyMartialArts;
+	V.combatExtended.enemyMartialArtsScaling = combatExtended.enemyMartialArtsScaling ?? V.combatExtended.enemyMartialArtsScaling;
+	V.combatExtended.enemyMartialArtsLevelScalingMult = combatExtended.enemyMartialArtsLevelScalingMult ?? V.combatExtended.enemyMartialArtsLevelScalingMult;
+	V.combatExtended.enemyMartialArtsBadass = combatExtended.enemyMartialArtsBadass ?? V.combatExtended.enemyMartialArtsBadass;
+	V.combatExtended.enemyLevelDayScaling = combatExtended.enemyLevelDayScaling ?? V.combatExtended.enemyLevelDayScaling;
+	V.combatExtended.enemyLevelDayScalingMult = combatExtended.enemyLevelDayScalingMult ?? V.combatExtended.enemyLevelDayScalingMult;
+	V.combatExtended.enemyHealthDayScaling = combatExtended.enemyHealthDayScaling ?? V.combatExtended.enemyHealthDayScaling;
+	V.combatExtended.enemyDayScaling = combatExtended.enemyDayScaling ?? V.combatExtended.enemyDayScaling;
+	V.combatExtended.enemyInfiniteDayScaling = combatExtended.enemyInfiniteDayScaling ?? V.combatExtended.enemyInfiniteDayScaling;
+	V.combatExtended.enemyDayScalingLimit = combatExtended.enemyDayScalingLimit ?? V.combatExtended.enemyDayScalingLimit;
+	V.combatExtended.enemyLevelDefeatScaling = combatExtended.enemyLevelDefeatScaling ?? V.combatExtended.enemyLevelDefeatScaling;
+	V.combatExtended.enemyLevelDefeatScalingMult = combatExtended.enemyLevelDefeatScalingMult ?? V.combatExtended.enemyLevelDefeatScalingMult;
+	V.combatExtended.enemyHealthDefeatScaling = combatExtended.enemyHealthDefeatScaling ?? V.combatExtended.enemyHealthDefeatScaling;
+	V.combatExtended.enemyHealthDefeatScalingMult = combatExtended.enemyHealthDefeatScalingMult ?? V.combatExtended.enemyHealthDefeatScalingMult;
+	V.combatExtended.enemyDefeatScaling = combatExtended.enemyDefeatScaling ?? V.combatExtended.enemyDefeatScaling;
+	V.combatExtended.enemyInfiniteDefeatScaling = combatExtended.enemyInfiniteDefeatScaling ?? V.combatExtended.enemyInfiniteDefeatScaling;
+	V.combatExtended.enemyDefeatScalingLimit = combatExtended.enemyDefeatScalingLimit ?? V.combatExtended.enemyDefeatScalingLimit;
+}
+
+function applyAMCTraitSettings(AMCTraits) {
+	V.AMCTraits.halfGain = AMCTraits.halfGain ?? V.AMCTraits.halfGain;
+	V.AMCTraits.physique = AMCTraits.physique ?? V.AMCTraits.physique;
+	V.AMCTraits.willpower = AMCTraits.willpower ?? V.AMCTraits.willpower;
+	V.AMCTraits.skulduggery = AMCTraits.skulduggery ?? V.AMCTraits.skulduggery;
+	V.AMCTraits.dancing = AMCTraits.dancing ?? V.AMCTraits.dancing;
+	V.AMCTraits.swimming = AMCTraits.swimming ?? V.AMCTraits.swimming;
+	V.AMCTraits.athletics = AMCTraits.athletics ?? V.AMCTraits.athletics;
+	V.AMCTraits.tending = AMCTraits.tending ?? V.AMCTraits.tending;
+	V.AMCTraits.housekeeping = AMCTraits.housekeeping ?? V.AMCTraits.housekeeping;
+	V.AMCTraits.brawling = AMCTraits.brawling ?? V.AMCTraits.brawling;
+	V.AMCTraits.footwork = AMCTraits.footwork ?? V.AMCTraits.footwork;
+	V.AMCTraits.striking = AMCTraits.striking ?? V.AMCTraits.striking;
+	V.AMCTraits.kicking = AMCTraits.kicking ?? V.AMCTraits.kicking;
+	V.AMCTraits.science = AMCTraits.science ?? V.AMCTraits.science;
+	V.AMCTraits.maths = AMCTraits.maths ?? V.AMCTraits.maths;
+	V.AMCTraits.english = AMCTraits.english ?? V.AMCTraits.english;
+	V.AMCTraits.history = AMCTraits.history ?? V.AMCTraits.history;
+	V.AMCTraits.seduction = AMCTraits.seduction ?? V.AMCTraits.seduction;
+	V.AMCTraits.oral = AMCTraits.oral ?? V.AMCTraits.oral;
+	V.AMCTraits.chest = AMCTraits.chest ?? V.AMCTraits.chest;
+	V.AMCTraits.hands = AMCTraits.hands ?? V.AMCTraits.hands;
+	V.AMCTraits.buttocks = AMCTraits.buttocks ?? V.AMCTraits.buttocks;
+	V.AMCTraits.penile = AMCTraits.penile ?? V.AMCTraits.penile;
+	V.AMCTraits.vaginal = AMCTraits.vaginal ?? V.AMCTraits.vaginal;
+	V.AMCTraits.anal = AMCTraits.anal ?? V.AMCTraits.anal;
+	V.AMCTraits.thighs = AMCTraits.thighs ?? V.AMCTraits.thighs;
+	V.AMCTraits.feet = AMCTraits.feet ?? V.AMCTraits.feet;
+	V.AMCTraits.sexFame = AMCTraits.sexFame ?? V.AMCTraits.sexFame;
+	V.AMCTraits.prostitutionFame = AMCTraits.prostitutionFame ?? V.AMCTraits.prostitutionFame;
+	V.AMCTraits.rapeFame = AMCTraits.rapeFame ?? V.AMCTraits.rapeFame;
+	V.AMCTraits.bestialityFame = AMCTraits.bestialityFame ?? V.AMCTraits.bestialityFame;
+	V.AMCTraits.exhibitionismFame = AMCTraits.exhibitionismFame ?? V.AMCTraits.exhibitionismFame;
+	V.AMCTraits.pregnancyFame = AMCTraits.pregnancyFame ?? V.AMCTraits.pregnancyFame;
+	V.AMCTraits.impregFame = AMCTraits.impregFame ?? V.AMCTraits.impregFame;
+	V.AMCTraits.scrapFame = AMCTraits.scrapFame ?? V.AMCTraits.scrapFame;
+	V.AMCTraits.goodFame = AMCTraits.goodFame ?? V.AMCTraits.goodFame;
+	V.AMCTraits.businessFame = AMCTraits.businessFame ?? V.AMCTraits.businessFame;
+	V.AMCTraits.socialFame = AMCTraits.socialFame ?? V.AMCTraits.socialFame;
+	V.AMCTraits.modelFame = AMCTraits.modelFame ?? V.AMCTraits.modelFame;
 }
 
 function applyBeastSettings(settings) {
@@ -1060,6 +1195,133 @@ function settingsToExportObject() {
 			wardrobeDefaults: {
 				showTraits: V.wardrobeDefaults.showTraits,
 				extraInfo: V.wardrobeDefaults.extraInfo,
+			},
+			// DoLP settings
+			bannerstyle: V.bannerstyle,
+			enemystatstyle: V.enemystatstyle,
+			dpctext: V.dpctext,
+			realisticTransparency: V.realisticTransparency,
+			wardrobeMult: V.wardrobeMult,
+			bicycle: V.bicycle,
+			combatTimePass: V.combatTimePass,
+			depositMax: V.depositMax,
+			depositWithdrawalFee: V.depositWithdrawalFee,
+			parasiteCapMult: V.parasiteCapMult,
+			tirednessMaxScalingToggle: V.tirednessMaxScalingToggle,
+			stressMaxScalingToggle: V.stressMaxScalingToggle,
+			athleticsFitnessToggle: V.athleticsFitnessToggle,
+			mathsTraitBuffs: V.mathsTraitBuffs,
+			historyTraitBuffs: V.historyTraitBuffs,
+			DoLPTFBuffs: V.DoLPTFBuffs,
+			DoLPTFTempTolerance: V.DoLPTFTempTolerance,
+			substanceRebalance: V.substanceRebalance,
+			dancingRebalance: V.dancingRebalance,
+			produce_yield_factor: V.produce_yield_factor,
+			easyHousekeeping: V.easyHousekeeping,
+			statGainMult: V.statGainMult,
+			stressBeauty: V.stressBeauty,
+			beautyMult: V.beautyMult,
+			multiOrgasmToggle: V.multiOrgasmToggle,
+			NNPCMultiOrgasmToggle: V.NNPCMultiOrgasmToggle,
+			multiOrgasmLustScaling: V.multiOrgasmLustScaling,
+			nnpcHealthMult: V.nnpcHealthMult,
+			nnpcArousalMult: V.nnpcArousalMult,
+			npcHealthMult: V.npcHealthMult,
+			npcArousalMult: V.npcArousalMult,
+			npcStealMoneyToggle: V.npcStealMoneyToggle,
+			npcStealMoneyRandomToggle: V.npcStealMoneyRandomToggle,
+			npcStealMoneyPercentage: V.npcStealMoneyPercentage,
+			npcDescGenType: V.npcDescGenType,
+			npcDescDemonDisable: V.npcDescDemonDisable,
+			npcBreastGenType: V.npcBreastGenType,
+			npcPenisGenType: V.npcPenisGenType,
+			beastMultiOrgasmToggle: V.beastMultiOrgasmToggle,
+			beastGroupFight: V.beastGroupFight,
+			beastHealthMult: V.beastHealthMult,
+			beastArousalMult: V.beastArousalMult,
+			tentacleHealthMult: V.tentacleHealthMult,
+			struggleHealthMult: V.struggleHealthMult,
+			combatExtended: {
+				standingFights: V.combatExtended.standingFights,
+				standingFightsType: V.combatExtended.standingFightsType,
+				reverseRape: V.combatExtended.reverseRape,
+				passiveDodging: V.combatExtended.passiveDodging,
+				activeDodging: V.combatExtended.activeDodging,
+				uncappedDodgeChance: V.combatExtended.uncappedDodgeChance,
+				dodgeChanceCap: V.combatExtended.uncappedDodgeChance,
+				blocking: V.combatExtended.blocking,
+				countering: V.combatExtended.countering,
+				feinting: V.combatExtended.feinting,
+				hookpunching: V.combatExtended.hookpunching,
+				brawlingToggle: V.combatExtended.brawlingToggle,
+				footworkToggle: V.combatExtended.footworkToggle,
+				strikingToggle: V.combatExtended.strikingToggle,
+				kickingToggle: V.combatExtended.kickingToggle,
+				enemyPassiveDodging: V.enemyPassiveDodging,
+				enemyActiveDodging: V.combatExtended.enemyActiveDodging,
+				enemyBlocking: V.combatExtended.enemyBlocking,
+				enemyCountering: V.combatExtended.enemyCountering,
+				enemyFeinting: V.combatExtended.enemyFeinting,
+				enemyBaseDodgeChance: V.combatExtended.enemyBaseDodgeChance,
+				enemyBaseDodgeChanceMult: V.combatExtended.enemyBaseDodgeChanceMult,
+				enemyMartialArts: V.combatExtended.enemyMartialArts,
+				enemyMartialArtsScaling: V.combatExtended.enemyMartialArtsScaling,
+				enemyMartialArtsLevelScalingMult: V.combatExtended.enemyMartialArtsLevelScalingMult,
+				enemyMartialArtsBadass: V.combatExtended.enemyMartialArtsBadass,
+				enemyLevelDayScaling: V.combatExtended.enemyLevelDayScaling,
+				enemyLevelDayScalingMult: V.combatExtended.enemyLevelDayScalingMult,
+				enemyHealthDayScaling: V.combatExtended.enemyHealthDayScaling,
+				enemyDayScaling: V.combatExtended.enemyDayScaling,
+				enemyInfiniteDayScaling: V.combatExtended.enemyInfiniteDayScaling,
+				enemyDayScalingLimit: V.combatExtended.enemyDayScalingLimit,
+				enemyLevelDefeatScaling: V.combatExtended.enemyLevelDefeatScaling,
+				enemyLevelDefeatScalingMult: V.combatExtended.enemyLevelDefeatScalingMult,
+				enemyHealthDefeatScaling: V.combatExtended.enemyHealthDefeatScaling,
+				enemyHealthDefeatScalingMult: V.combatExtended.enemyHealthDefeatScalingMult,
+				enemyDefeatScaling: V.combatExtended.enemyDefeatScaling,
+				enemyInfiniteDefeatScaling: V.combatExtended.enemyInfiniteDefeatScaling,
+				enemyDefeatScalingLimit: V.combatExtended.enemyDefeatScalingLimit,
+			},
+			AMCTraits: {
+				halfGain: V.AMCTraits.halfGain,
+				physique: V.AMCTraits.physique,
+				willpower: V.AMCTraits.willpower,
+				skulduggery: V.AMCTraits.skulduggery,
+				dancing: V.AMCTraits.dancing,
+				swimming: V.AMCTraits.swimming,
+				athletics: V.AMCTraits.athletics,
+				tending: V.AMCTraits.tending,
+				housekeeping: V.AMCTraits.housekeeping,
+				brawling: V.AMCTraits.brawling,
+				footwork: V.AMCTraits.footwork,
+				striking: V.AMCTraits.striking,
+				kicking: V.AMCTraits.kicking,
+				science: V.AMCTraits.science,
+				maths: V.AMCTraits.maths,
+				english: V.AMCTraits.english,
+				history: V.AMCTraits.history,
+				seduction: V.AMCTraits.seduction,
+				oral: V.AMCTraits.oral,
+				chest: V.AMCTraits.chest,
+				hands: V.AMCTraits.hands,
+				buttocks: V.AMCTraits.buttocks,
+				penile: V.AMCTraits.penile,
+				vaginal: V.AMCTraits.vaginal,
+				anal: V.AMCTraits.anal,
+				thighs: V.AMCTraits.thighs,
+				feet: V.AMCTraits.feet,
+				sexFame: V.AMCTraits.sexFame,
+				prostitutionFame: V.AMCTraits.prostitutionFame,
+				rapeFame: V.AMCTraits.rapeFame,
+				bestialityFame: V.AMCTraits.bestialityFame,
+				exhibitionismFame: V.AMCTraits.exhibitionismFame,
+				pregnancyFame: V.AMCTraits.pregnancyFame,
+				impregFame: V.AMCTraits.impregFame,
+				scrapFame: V.AMCTraits.scrapFame,
+				goodFame: V.AMCTraits.goodFame,
+				businessFame: V.AMCTraits.businessFame,
+				socialFame: V.AMCTraits.socialFame,
+				modelFame: V.AMCTraits.modelFame,
 			},
 		},
 		npc: {},

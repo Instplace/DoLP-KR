@@ -42,7 +42,7 @@
 	<<widget "childrenEvents">>
 	<<if _args[0]>>
 		<<if _args[0] is "tower">>
-			<<getChildrenIds `{location: _args[0], excludeUnhatched: true}` "both">>
+			<<getChildrenIds `{location: _args[0], excludeUnhatched: true, excludeDismissed: true}` "both">>
 		<<else>>
 			<<getChildrenIds `{location: _args[0]}`>>
 		<</if>>
@@ -60,6 +60,8 @@
 		<</if>>
 		<<set _keys to Object.keys(_birthChildrenIds)>>
 		<<set $childPassageExit to _args[1]>>
+		<<if $childDismissed.length === _childrenIds.length>>
+		<<else>>
 		<<switch _args[0]>>
 			<<case "home">>
 				<<if _singleEvents is true and (_multipleEvents is false or random(0,100) gt 40)>>
@@ -76,14 +78,30 @@
 					/*<<addevent "wolfCaveMultiple _args">>*/
 				<</if>>
 			<<case "tower">>
-				<<if _singleEvents is true and (_multipleEvents is false or random(0,100) gt 40)>>
-					<<addevent `"hawkSingles " + _childrenIds[random(0,_childrenIds.length - 1)]`>>
-				<<elseif _multipleEvents is true>>
-					<<set $childrenIds to _birthChildrenIds[_keys[random(0,_keys.length - 1)]]>>
-					<<addevent `"hawkMultiples " + _args`>>
+				<<if $childDismissed.length gt 0>>
+					<<if $childDismissed.length is 1>>
+
+					<<else>>
+
+						<<if _singleEvents is true and (_multipleEvents is false or random(0,100) gt 40)>>
+							<<addevent `"hawkSingles " + _childrenIds[random(0,_childrenIds.length - 1)]`>>
+						<<elseif _multipleEvents is true>>
+							<<set $childrenIds to _birthChildrenIds[_keys[random(0,_keys.length - 1)]]>>
+							<<addevent `"hawkMultiples " + _args`>>
+						<</if>>
+					<</if>>
+				<<else>>
+					<<if _singleEvents is true and (_multipleEvents is false or random(0,100) gt 40)>>
+						<<addevent `"hawkSingles " + _childrenIds[random(0,_childrenIds.length - 1)]`>>
+					<<elseif _multipleEvents is true>>
+						<<set $childrenIds to _birthChildrenIds[_keys[random(0,_keys.length - 1)]]>>
+						<<addevent `"hawkMultiples " + _args`>>
+					<</if>>
 				<</if>>
 		<</switch>>
-	<</if>>
+		<</if>>
+/* 		<<unset $childDismissed>>
+ */	<</if>>
 <</widget>>
 
 <<widget "homeSingles">>
@@ -478,8 +496,12 @@
 				방 안은 정적으로 가득하다.
 		<</switch>>
 	<<case "tower">>
-		<<getChildrenIds `{location: $location, excludeUnhatched: true}` "both">>
+		<<getChildrenIds `{location: $location, excludeUnhatched: true, excludeDismissed: true}` "both">>
+		<<if $childDismissed.length isnot 0>>
+			당신은 탑 안에 있다. 당신의 <<pluralise $childDismissed.length "아이" "아이들">>【은는】 이미 둥지를 떠났다.
+		<<else>>
 		당신은 탑 안에 있다. 당신의 아이들을 찾아 주위를 둘러본다.
+		<</if>>
 <</switch>>
 <<if Time.dayState isnot "night" and (!$daily.childrenHomeEvent or !$daily.childrenHomeEvent.includes($location)) and random(1) is 1>>
 	<<if !$daily.childrenHomeEvent>>

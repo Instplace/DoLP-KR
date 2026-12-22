@@ -253,7 +253,9 @@ function hawkChildActivity(childId) {
 	if (childDays >= 14) {
 		activity.push("preen");
 	}
-
+	if (child.development.farewell === true) {
+		activity = ["dismissed"];
+	}
 	child.development.activity = activity.length ? activity[random(0, activity.length - 1)] : "noEvent";
 	child.development.event = true;
 }

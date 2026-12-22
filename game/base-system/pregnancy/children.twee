@@ -1,13 +1,15 @@
+
 :: Widgets children [widget]
 /*args[0] - filter in the form of an object ({location, donor, excludeUnhatched: true to also exclude unhatched eggs})
 args[1] - "both" to include unrelated children or "only" to exclude the player children
 Results are ordered by birth, so _childrenIds.last() is the newest birth. Unhatched eggs come first.*/
 <<widget "getChildrenIds">>
 	<<set _childrenIds to []>>
+	<<set $childDismissed to []>>
 	<<if _args[0]>>
 		<<run Object.keys(_args[0]).forEach(key => {
-			if (key !== "location" and key !== "donor" and key !== "excludeUnhatched") {
-				throw new Error(`getChildrenIds: unsupported filter key "${key}", only "location", "donor" and "excludeUnhatched" are supported`);
+			if (key !== "location" and key !== "donor" and key !== "excludeUnhatched" and key !== "excludeDismissed") {
+				throw new Error(`getChildrenIds: unsupported filter key "${key}", only "location", "donor", "excludeUnhatched", and "excludeDismissed" are supported`);
 			}
 		})>>
 	<</if>>
@@ -26,6 +28,9 @@ Results are ordered by birth, so _childrenIds.last() is the newest birth. Unhatc
 		}
 		if (T.args[0] && T.args[0].excludeUnhatched && childIsUnhatchedEgg(child)) {
 			return;
+		}
+		if (T.args[0] && T.args[0].excludeDismissed && child.development.farewell === true) {
+			$childDismissed.pushUnique(child.childId);
 		}
 		if (child.childId !== undefined) T.childrenIds.push(child.childId);
 	})>>

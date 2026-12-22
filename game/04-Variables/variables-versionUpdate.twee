@@ -1,3 +1,4 @@
+
 :: Widgets variablesVersionUpdate [widget]
 <<widget "variablesVersionUpdate">>
 	/* * * * * * * * * * * * * * * * * *
@@ -4003,7 +4004,7 @@
 	<</script>>
 	<!-- version 0.5.6.0 END Gameplay Options Variable Refactor END -->
 
-	<!-- Must precede <<updateNewNamedNpcs>> -->
+		<!-- Must precede <<updateNewNamedNpcs>> -->
 	<<if $settings.skinToneMode is undefined>>
 		<<run Object.assign($settings, skinToneSettingsFromDarkChance($settings.darkSkinChance))>>
 		<<unset $settings.darkSkinChance>>
@@ -4016,6 +4017,19 @@
 			if (npc && npc.skincolour === 0) delete npc.skincolour;
 		})>>
 	<</if>>
+	<!-- DoLP: migrate top-level cbchance/dgchance from DoLP 0.5.7.9 saves into $settings -->
+	<<script>>
+		if (V.settings !== undefined) {
+			if (V.cbchance !== undefined) {
+				V.settings.maleNPCVaginaChance = V.cbchance;
+				delete V.cbchance;
+			}
+			if (V.dgchance !== undefined) {
+				V.settings.femaleNPCPenisChance = V.dgchance;
+				delete V.dgchance;
+			}
+		}
+	<</script>>
 
 	<!-- DoLP: migrate top-level cbchance/dgchance from DoLP 0.5.7.9 saves into $settings -->
 	<<script>>
@@ -7389,7 +7403,7 @@
 	<<elseif $bun_value is 15000>>
 		<<set $bun_value to 10000>>
 	<</if>>
-	<<if $semen_max is 6000>>
+	<<if $semen_max is 6000 and _version lt 51100>>
 		<<set $semen_max to 4000>>
 	<</if>>
 	<<if ["talk","museum","found"].includes($museumAntiques.antiques.antiquegoldchastitybelt)>>

@@ -1,3 +1,4 @@
+
 :: Moor Bird Still
 <<effects>>
 
@@ -1553,10 +1554,15 @@
 	<</if>>
 	<<if getChildrenAt("tower").find(child => child.species is "hawk" and childIsBorn(child))>>
 		<<set _childrenTotal to getChildrenAt("tower").filter(child => childIsBorn(child)).length>>
-		<<if _childrenTotal gte 2>>
-			<<birdicon "children">><<link [[아이들을 살펴본다|Childrens Home]]>><<set $exitPassage to $passage>><</link>>
+		<<set _dismissed to getChildrenAt("tower").filter(child => child.development.farewell is true).length>>
+		<<if _dismissed === _childrenTotal>>
+			<<birdicon "children">><<link [[아이들을 떠올린다|Childrens Home]]>><<set $exitPassage to $passage>><</link>>
 		<<else>>
-			<<birdicon "children">><<link [[아이를 살펴본다|Childrens Home]]>><<set $exitPassage to $passage>><</link>>
+			<<if _childrenTotal gte 2>>
+				<<birdicon "children">><<link [[아이들을 살펴본다|Childrens Home]]>><<set $exitPassage to $passage>><</link>>
+			<<else>>
+				<<birdicon "children">><<link [[아이를 살펴본다|Childrens Home]]>><<set $exitPassage to $passage>><</link>>
+			<</if>>
 		<</if>>
 		<br>
 	<</if>>

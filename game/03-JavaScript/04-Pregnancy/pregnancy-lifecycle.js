@@ -193,6 +193,18 @@ function endPlayerPregnancy(birthLocation, location) {
 		C.npc.Alex.pregnancy.pills = "contraceptive";
 		C.npc.Alex.pregnancyAvoidance = 50;
 	}
+
+	// Poppy post-birth cleanup: clear reveal/test flags after the PC gives birth to Poppy's baby.
+	if (pregnancy.donor === "Poppy") {
+		delete C.npc.Poppy.pregnancy.pcKnowledge;
+		delete C.npc.Poppy.pregnancy.test;
+		delete C.npc.Poppy.pregnancy.ultraSound;
+		delete C.npc.Poppy.pregnancy.sample;
+		delete C.npc.Poppy.pregnancy.ultraSoundPics;
+		delete C.npc.Poppy.pregnancy.ultrasoundShown;
+		delete C.npc.Poppy.pregnancy.paternityRequested;
+		delete C.npc.Poppy.pregnancy.sample;
+	}
 	updateNpcChildFee(pregnancy.donor);
 
 	birthRecordedLitter(pregnancy.pregnancyId, birthLocation, location);

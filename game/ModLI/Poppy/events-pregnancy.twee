@@ -19,7 +19,7 @@
 		포피가 궁금하다는 듯 고개를 갸웃한다. "뭔데?"
 		<br><br>
 		당신은 포피에게 초음파 사진 출력본을 건넨다.
-		<<if V.player.vaginaExist or canBeMPregnant() and knowsAboutPregnancy("pc", "Poppy")>>
+		<<if V.player.vaginaExist or playerCanCarryAnally() and knowsAboutPregnancy("pc", "Poppy")>>
 			<<He>>【은는】 처음에는 놀란 표정이더니 이내 얼굴에 미소가 번진다. "어머, 우리 아기가 잘 크고 있네. 콩알처럼 너무 귀여워." <<He>>【은는】 엄지로 사진을 쓸어 본다. "이거 내가 갖고 있을게, 언제든 볼 수 있게."
 			<<llstress>><<stress -8>><<glove>><<npcincr Poppy love 1>>
 			<<poppyOpiumPulse>><<set _poppyRevealHandled to true>>
@@ -72,7 +72,7 @@
 					당신은 떨리는 손으로 포피에게 임신 테스트기를 건넨다.
 			<</switch>>
 			<br><br>
-			<<if V.player.vaginaExist or canBeMPregnant()>>
+			<<if V.player.vaginaExist or playerCanCarryAnally()>>
 				/* Vagina PC, your "PC pregnancy test" reaction. */
 				포피는 잠깐 동안 눈이 휘둥그레져서 그것을 응시하다가 홱 고개를 들어 당신의 눈을 똑바로 쳐다본다. "임신했어?!"
 				<br><br>
@@ -143,7 +143,7 @@
 		<<setKnowsAboutPregnancy "pc" "Poppy">><<setTalkedAboutPregnancy "pc" "Poppy">><<set C.npc.Poppy.pregnancy.pcKnowledge to true>>
 		포피의 눈 속에서 무언가가 일렁이는 것이 보이고, 이윽고 <<he>>【이가】 머뭇거리며 당신의 배에 손을 얹는다.
 		<<if playerBellyVisible(true)>>
-			<span class="green">당신의 <<if getChildrenOf(_pregnancy.pregnancyId).length gt 1>>아기들이<<else>>아기가<</if>> 뱃속에서 꿈틀거린다</span>. <<He>>【은는】 당신의 불룩한 배를 어루만진다.
+			<span class="green">당신의 <<set _pregnancy to getPlayerPregnancy()>><<if getChildrenOf(_pregnancy.pregnancyId).length gt 1>>아기들이<<else>>아기가<</if>> 뱃속에서 꿈틀거린다</span>. <<He>>【은는】 당신의 불룩한 배를 어루만진다.
 		<</if>>
 		"어떻게...?"
 		<br><br>
@@ -238,7 +238,7 @@
 :: Poppy Notice Bump
 <<effects>><<set $daily.poppy.flatBumpNoticedDay to Time.days>><<endevent "phaseless">><<npc "Poppy">><<person1>>
 <<run poppySchedule()>><<run markPoppyInteraction()>>
-<<if !V.player.vaginaExist and !canBeMPregnant()>>
+<<if !V.player.vaginaExist and !playerCanCarryAnally()>>
 	/* Shouldn't happen but guard anyway. Treat it as a false alarm. */
 	포피가 당신의 배 모양을 알아채고 걸음을 멈추며, <<his>> 얼굴에 걱정이 스친다.
 	<br><br>
@@ -502,7 +502,7 @@
 		<</if>>
 	<<else>>
 		<<if random(1,2) is 1>>
-			포피가 당신의 배에 손을 얹는다. <<if getChildrenOf(_pregnancy.pregnancyId).length gt 1>>아기들이<<else>>아기가<</if>> <<his>> 손바닥 밑에서 꿈틀거리자 포피가 헉 하고 숨을 들이킨다.
+			포피가 당신의 배에 손을 얹는다. <<set _pregnancy to getPlayerPregnancy()>><<if getChildrenOf(_pregnancy.pregnancyId).length gt 1>>아기들이<<else>>아기가<</if>> <<his>> 손바닥 밑에서 꿈틀거리자 포피가 헉 하고 숨을 들이킨다.
 			<br><br>
 			<<if _poppyFather>>
 				"힘이 센 녀석이네." <<he>>【이가】 활짝 웃으며 말한다. "날 닮았나 봐."

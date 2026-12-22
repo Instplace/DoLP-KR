@@ -1,3 +1,4 @@
+
 :: Widgets modUpdate [widget]
 <<widget "modupdate">>
 	/* Genome, modded TF, Buff setup */
@@ -1592,6 +1593,7 @@ as what's needed by the imagepack? */
 	<<modRingsEarrings>>
 	<<bikeUpdate>>
 	<<updateFools>>
+	<<dolpHawkChildren>>
 
 	<<clamp>>
 <</widget>>
@@ -2366,6 +2368,20 @@ as what's needed by the imagepack? */
 	<<if $transformationParts.traits.activeTF is undefined>>
 		<<set $transformationParts.traits.activeTF to "disabled">>
 	<</if>>
+	/* Cleanup for implementation of activeDivineTF */
+	<<if $transformationParts.traits.activeTF.includes["angel", "demon", "fallen angel"]>>
+		<<if $transformationParts.traits.activeTF.includes["angel"]>>
+			<<set $transformationParts.traits.activeDivineTF.pushUnique["angel"]>>
+		<</if>>
+		<<if $transformationParts.traits.activeTF.includes["demon"]>>
+			<<set $transformationParts.traits.activeDivineTF.pushUnique["demon"]>>
+		<</if>>
+		<<if $transformationParts.traits.activeTF.includes["demon"]>>
+			<<set $transformationParts.traits.activeDivineTF.pushUnique["demon"]>>
+		<</if>>
+		<<run delete $transformationParts.traits.activeTF["angel", "demon", "fallen angel"]>>
+<</if>>
+
 
 /* DOLP Transformation Buffs */
 	<<if $TFWolfBuffs is undefined>>
@@ -2438,4 +2454,33 @@ as what's needed by the imagepack? */
 	<<set $foolsList.femaleOnly = []>>
 	
 	<<set $foolsList.neutral = ["gwylan","robin","bailey","wren","kylar","briar","darryl","whitney","landry","great_hawk","sydney"]>>
+<</widget>>
+
+<<widget "dolpHawkChildren">>
+	/* Fix for hawk children who have flown the nest */
+	<<if $objectVersion?.dolpHawkChildren is undefined or $objectVersion?.dolpHawkChildren < 1>>
+		<<if getChildrenAt("tower").find(child => child.species is "hawk" and childIsBorn(child))>>
+			<<getChildrenIds `{location: "tower", excludeUnhatched: true}` "both">>
+			<<if _childrenIds.length gt 1>>
+				<<for _i to 0; _i lt _childrenIds.length; _i++>>
+					<<set _age to childAgeOf($childRecords[_childrenIds[_i]])>>
+					<<if _age > 200>>
+						<<set $childRecords[_childrenIds[_i]].development.farewell to true>>
+						<<set $childRecords[_childrenIds[_i]].development.activity to "dismissed">>
+						<<set $childRecords[_childrenIds[_i]].development.event to false>>
+						<<set $childRecords[_childrenIds[_i]].location to "dismissed">>
+					<</if>>
+				<</for>>
+			<<else>>
+				<<set _age to childAgeOf($childRecords[_childrenIds[0]])>>
+				<<if _age > 200>>
+					<<set $childRecords[_childrenIds[0]].development.farewell to true>>
+					<<set $childRecords[_childrenIds[0]].development.activity to "dismissed">>
+					<<set $childRecords[_childrenIds[0]].development.event to false>>
+					<<set $childRecords[_childrenIds[0]].location to "dismissed">>
+				<</if>>
+			<</if>>
+		<</if>>
+		<<set $objectVersion.dolpHawkChildren to 1>>
+	<</if>>
 <</widget>>
