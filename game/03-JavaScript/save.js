@@ -772,8 +772,19 @@ function applyNpcSettings(npc) {
 
 		target.pronoun = incoming.pronoun ?? target.pronoun;
 		target.gender = incoming.gender ?? target.gender;
-		target.skincolour = incoming.skincolour ?? target.skincolour;
-		target.skinType = incoming.skinType ?? target.skinType;
+		// Settings saved before skin tones became a 0-100 scale carry "white", "black" or "ghost" (as old saves do,
+		// which the version update converts the same way); the NPC settings' slider cannot show those.
+		let skincolour = incoming.skincolour;
+		let skinType = incoming.skinType;
+		if (skincolour === "ghost") {
+			skinType = "ghost";
+			skincolour = undefined;
+			delete target.skincolour;
+		} else if (skincolour === "white") skincolour = 0;
+		else if (skincolour === "black") skincolour = 70;
+		else if (skincolour != null && typeof skincolour !== "number") skincolour = undefined;
+		target.skincolour = skincolour ?? target.skincolour;
+		target.skinType = skinType ?? target.skinType;
 		target.penissize = incoming.penissize ?? target.penissize;
 		target.breastsize = incoming.breastsize ?? target.breastsize;
 
